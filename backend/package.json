@@ -1,0 +1,29 @@
+{
+  "name": "xrp-trading-backend",
+  "version": "1.0.0",
+  "description": "Backend for XRP Testnet Trading View",
+  "main": "server-xrpl.js",
+  "scripts": {
+    "start": "node server-xrpl.js",
+    "dev": "nodemon server-xrpl.js",
+    "start:evm": "node server.js"
+  },
+  "keywords": [
+    "xrp",
+    "trading",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "xrpl": "^4.4.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

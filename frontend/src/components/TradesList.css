@@ -1,0 +1,243 @@
+.trades-list {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.no-trades {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #666;
+}
+
+.no-trades p {
+  margin: 0.5rem 0;
+}
+
+.no-trades .subtitle {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.trades-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  min-height: 0;
+}
+
+.trades-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.trades-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 3px;
+}
+
+.trades-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+.trades-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+.trade-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.4s ease forwards;
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trade-item.new-item {
+  animation: newItemPulse 0.8s ease;
+  border-color: rgba(0, 255, 136, 0.4);
+}
+
+@keyframes newItemPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+    background: rgba(0, 255, 136, 0.2);
+    border-color: rgba(0, 255, 136, 0.6);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  50% {
+    background: rgba(0, 255, 136, 0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+}
+
+.trade-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(0, 212, 255, 0.3);
+  transform: translateX(4px);
+}
+
+.trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trade-time {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.new-item .trade-time {
+  color: #00ff88;
+  font-weight: 600;
+}
+
+.trade-type {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.trade-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  margin-left: auto;
+}
+
+.trade-details {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.trade-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.detail-label {
+  color: #666;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.detail-value {
+  color: #e0e0e0;
+}
+
+.detail-value.address {
+  font-family: 'Courier New', monospace;
+  color: #00d4ff;
+}
+
+.trade-arrow {
+  color: #00d4ff;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.trade-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #666;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meta-item {
+  display: inline-block;
+}
+
+.meta-item.status {
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.meta-item.status.success {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.meta-item.status.failed {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+}
+
+.trade-hash {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #666;
+  font-family: 'Courier New', monospace;
+}
+
+.hash-label {
+  color: #555;
+  margin-right: 0.5rem;
+}
+
+.hash-value {
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .trades-list {
+    height: auto;
+    max-height: 400px;
+  }
+
+  .trade-item {
+    padding: 0.75rem;
+  }
+
+  .trade-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .trade-arrow {
+    transform: rotate(90deg);
+  }
+}
+
